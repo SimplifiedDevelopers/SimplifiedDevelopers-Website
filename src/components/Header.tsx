@@ -17,7 +17,7 @@ export function Header() {
         position: 'sticky',
         top: 0,
         zIndex: 20,
-        background: 'rgba(255,255,255,0.92)',
+        background: 'rgba(238,243,251,0.92)',
         backdropFilter: 'blur(10px)',
         borderBottom: '1px solid var(--border)',
       }}
@@ -74,7 +74,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div style={{ borderTop: '1px solid var(--border)', background: '#fff' }}>
+        <div style={{ borderTop: '1px solid var(--border)', background: 'var(--bg)' }}>
           <div className="container" style={{ display: 'flex', flexDirection: 'column', padding: '0.75rem 1.5rem 1.25rem' }}>
             {NAV.map((n) => (
               <a

@@ -15,10 +15,10 @@ export function Footer() {
   return (
     <footer style={{ borderTop: '1px solid var(--border)', padding: '3rem 0 2rem' }}>
       <div
-        className="container"
-        style={{ display: 'flex', flexWrap: 'wrap', gap: '2.5rem', justifyContent: 'space-between', alignItems: 'flex-start' }}
+        className="container footer-grid"
+        style={{ display: 'grid', gap: '2rem 2.25rem', alignItems: 'start' }}
       >
-        <div style={{ maxWidth: '320px' }}>
+        <div className="footer-brand" style={{ maxWidth: '300px' }}>
           <a href="#top" style={{ display: 'inline-block', marginBottom: '0.9rem' }}>
             <Logo size={44} />
           </a>
@@ -50,7 +50,7 @@ export function Footer() {
           <a className="nav-link" href="#contact">Contact</a>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '14px' }}>
+        <div className="footer-reach" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '14px', overflowWrap: 'anywhere' }}>
           <span style={{ fontWeight: 700, marginBottom: '0.25rem' }}>Reach us</span>
           <a className="nav-link" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           <a className="nav-link" href={SUPPORT_PHONE_HREF}>{SUPPORT_PHONE_DISPLAY}</a>

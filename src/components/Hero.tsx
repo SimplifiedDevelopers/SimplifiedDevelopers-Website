@@ -8,7 +8,7 @@ export function Hero() {
       style={{
         padding: '5rem 0 5.5rem',
         background:
-          'radial-gradient(900px 420px at 85% -10%, rgba(71,119,228,0.14), transparent 60%), radial-gradient(600px 300px at 0% 100%, rgba(219,165,73,0.16), transparent 60%)',
+          'radial-gradient(900px 420px at 85% -10%, rgba(71,119,228,0.14), transparent 60%), radial-gradient(600px 300px at 0% 100%, rgba(219,165,73,0.16), transparent 60%), linear-gradient(180deg, #dbe6f8 0%, var(--bg) 100%)',
       }}
     >
       <div className="container hero-grid" style={{ display: 'grid', gap: '3.5rem', alignItems: 'center' }}>

@@ -8,10 +8,11 @@
   --accent:       #dba549;   /* logo orange dot */
   --accent-dark:  #c08f36;
   --accent-soft:  #fff3d6;
-  --bg:           #ffffff;
-  --bg-alt:       #f6f7fb;
+  /* Light-blue page ground, same values as cctvhealthmonitoring.app; cards stay white. */
+  --bg:           #eef3fb;
+  --bg-alt:       #e1e9f7;
   --surface:      #ffffff;
-  --border:       #e3e6ef;
+  --border:       #d6dfee;
   --text:         #0f172a;
   --muted:        #4b5563;
   --muted-light:  #94a3b8;
@@ -63,7 +64,7 @@ img { max-width: 100%; display: block; }
 .btn-primary:hover { background: var(--brand-dark); }
 .btn-accent { background: var(--accent); color: #1f1400; }
 .btn-accent:hover { background: var(--accent-dark); }
-.btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn-ghost-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.25); }
 .btn-ghost-light:hover { background: rgba(255,255,255,0.16); }
@@ -90,6 +91,7 @@ img { max-width: 100%; display: block; }
 .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.footer-grid { grid-template-columns: minmax(0, 1.25fr) repeat(4, auto); }
 
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
 .field label { font-size: 13.5px; font-weight: 600; color: var(--text); }
@@ -115,6 +117,8 @@ img { max-width: 100%; display: block; }
 .accent-bar { height: 3px; background: linear-gradient(90deg, var(--brand-deep), var(--brand-light) 55%, var(--accent)); }
 
 @media (max-width: 960px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .footer-brand, .footer-reach { grid-column: 1 / -1; }
   .products-grid, .services-grid, .about-grid, .contact-grid { grid-template-columns: 1fr !important; }
   .hero-grid { grid-template-columns: 1fr !important; }
 }
