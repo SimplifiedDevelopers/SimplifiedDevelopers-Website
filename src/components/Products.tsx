@@ -75,6 +75,9 @@ type DesktopApp = {
   icon: string | null;
   description: string;
   bullets: string[];
+  /** Shown as a pill on the card: "Free", or the price. */
+  price: string;
+  free: boolean;
 };
 
 const DESKTOP_APPS: DesktopApp[] = [
@@ -84,6 +87,8 @@ const DESKTOP_APPS: DesktopApp[] = [
     description:
       'One lightweight desktop client for viewing live video and playback across Uniview, TVT, Dahua, and Hikvision recorders — instead of juggling four vendor apps.',
     bullets: ['Live view grid and timeline playback', 'One device list for every brand', 'Clip export'],
+    price: 'Free',
+    free: true,
   },
   {
     name: 'Simplified IP Tool',
@@ -91,6 +96,8 @@ const DESKTOP_APPS: DesktopApp[] = [
     description:
       'A network scanner that finds DVRs, NVRs, and IP cameras on a site and identifies them by brand, so installs and service calls start with a clear picture.',
     bullets: ['Finds recorders and cameras across brands', 'Filter by device type; group by brand, model, IP, or MAC', "Open any device's web page from the results"],
+    price: 'Free',
+    free: true,
   },
   {
     name: 'Simplified Screen Recorder',
@@ -98,10 +105,12 @@ const DESKTOP_APPS: DesktopApp[] = [
     description:
       'Turns a Windows PC into an ONVIF camera whose picture is the computer screen, so the recorder you already have records the desktop like any other channel.',
     bullets: [
-      'Each monitor appears as its own camera',
+      'Up to 3 monitors on one PC, each as its own camera',
       'Works with ONVIF recorders such as Uniview, TVT, Dahua, and Hikvision',
       'Runs as a Windows service that starts with the PC',
     ],
+    price: '$120 / year per PC',
+    free: false,
   },
   {
     name: 'Simplified Video Extractor',
@@ -113,6 +122,8 @@ const DESKTOP_APPS: DesktopApp[] = [
       'Standard MP4 files in your export folder',
       'Takes footage jobs from Simplified Service Manager',
     ],
+    price: 'Free',
+    free: true,
   },
 ];
 
@@ -159,18 +170,22 @@ export function Products() {
 
         <div id="desktop-apps" style={{ marginTop: '3.5rem', scrollMarginTop: '110px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Desktop apps for installers</h3>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Free desktop apps for installers</h3>
             <span className="pill pill-gold">Windows</span>
           </div>
           <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.6, maxWidth: '640px', marginBottom: '1.5rem' }}>
-            The tools our own technicians use on site and in the office. Email us and we'll send you the one you need.
+            The tools our own technicians use on site and in the office, free to use. The one exception is Simplified
+            Screen Recorder, at $120 per year per PC. Email us and we'll send you the one you need.
           </p>
           <div className="tools-grid" style={{ display: 'grid', gap: '1.25rem' }}>
             {DESKTOP_APPS.map((t) => (
               <article key={t.name} className="card card-hover" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
                   <AppIcon src={t.icon} />
-                  <h4 style={{ fontSize: '1.1rem', fontWeight: 800 }}>{t.name}</h4>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem 0.75rem', flex: 1 }}>
+                    <h4 style={{ fontSize: '1.1rem', fontWeight: 800 }}>{t.name}</h4>
+                    <span className={`pill ${t.free ? 'pill-navy' : 'pill-gold'}`} style={{ whiteSpace: 'nowrap' }}>{t.price}</span>
+                  </div>
                 </div>
                 <p style={{ color: 'var(--muted)', fontSize: '14.5px', lineHeight: 1.6 }}>{t.description}</p>
                 <BulletList items={t.bullets} />
