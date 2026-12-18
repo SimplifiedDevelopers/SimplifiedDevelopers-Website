@@ -13,3 +13,5 @@ export const CONTACT_FORM_ACTION = 'https://formspree.io/f/mojyqkdr';
 
 export const CCTV_SITE_URL = 'https://cctvhealthmonitoring.app';
 export const SSM_SITE_URL = 'https://simplifiedservicemgr.com';
+export const CRM_SITE_URL = 'https://simplifiedcrm.app';
+export const VOIP_SITE_URL = 'https://simplifiedvoip.app';

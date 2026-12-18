@@ -19,8 +19,8 @@ export function Hero() {
           </h1>
           <p style={{ fontSize: '1.15rem', color: 'var(--muted)', lineHeight: 1.65, marginBottom: '2rem', maxWidth: '540px' }}>
             We build clean, reliable tools that make your business run smoother — without the complexity.
-            Monitoring, dispatch, and video software for security and field-service companies, plus custom
-            builds when off-the-shelf doesn't fit.
+            Monitoring, dispatch, CRM, business phones, and video tools for security, field-service, and sales
+            teams, plus custom builds when off-the-shelf doesn't fit.
           </p>
           <div style={{ display: 'flex', gap: '0.875rem', flexWrap: 'wrap' }}>
             <a href="#contact" className="btn btn-accent" style={{ padding: '0.9rem 1.75rem', fontSize: '1rem' }}>
