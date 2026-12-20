@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Email signature — Simplified Developers</title>
+<style>
+  body { margin: 0; background: #eef3fb; color: #1f2937; font: 15px/1.5 -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: #15147c; }
+  p.lead { margin: 0 0 24px; color: #4b5563; }
+  .panel { background: #fff; border: 1px solid #d6dfee; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .panel h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; margin: 0 0 14px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #374151; }
+  label span { font-weight: 400; color: #6b7280; }
+  input, select { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 11px; border: 1px solid #d6dfee; border-radius: 8px; font: inherit; }
+  input:focus, select:focus { outline: 2px solid #4777e4; outline-offset: 1px; }
+  #preview { padding: 6px 0; }
+  .actions { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+  button { background: #2a42ab; color: #fff; border: 0; border-radius: 9px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: #15147c; }
+  #status { font-size: 14px; color: #166534; }
+  ol { margin: 0; padding-left: 20px; }
+  ol li { margin-bottom: 6px; }
+  @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Email signature</h1>
+  <p class="lead">Fill in what applies, then copy the signature and paste it into your mail settings. Empty fields are left out.</p>
+
+  <div class="panel">
+    <h2>Your details</h2>
+    <div class="fields">
+      <label>Name <span>(optional)</span><input id="name" autocomplete="off" /></label>
+      <label>Title <span>(optional)</span><input id="title" autocomplete="off" /></label>
+      <label>Phone 1<input id="phone1" value="(561) 247-0438" autocomplete="off" /></label>
+      <label>Phone 2 <span>(optional)</span><input id="phone2" value="1 (877) 737-6004" autocomplete="off" /></label>
+      <label style="grid-column: 1 / -1;">Logo
+        <select id="logo">
+          <option value="own">I'll add my own logo picture in Gmail</option>
+          <option value="drawn">Use a drawn logo (no picture needed)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Preview</h2>
+    <div id="preview"></div>
+    <p id="logo-note" style="margin:10px 0 0;font-size:13px;color:#6b7280;"></p>
+    <div class="actions">
+      <button id="copy" type="button">Copy signature</button>
+      <span id="status" role="status"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Adding it to Gmail</h2>
+    <ol>
+      <li>In Gmail, open <b>Settings → See all settings → General → Signature</b> and create a new signature (or clear your current one).</li>
+      <li id="own-steps">Click in the signature box, click the <b>Insert image</b> button under it, choose <b>Upload</b> and pick <b>logo.png</b> (it sits next to this page, in the email-signature folder). Then click the picture and choose <b>Small</b>. Click after the picture and press Enter to start a new line.</li>
+      <li>Come back here, click <b>Copy signature</b>, then paste into the signature box.</li>
+      <li>Under <b>Signature defaults</b>, pick it for new emails and for replies, then <b>Save Changes</b> at the bottom.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+  // The signature is a plain table with inline styles and no images, so it
+  // looks the same in Gmail, Outlook and Apple Mail and never shows a broken
+  // picture when a recipient's mail program blocks images.
+  var NAVY = '#15147c', BRAND = '#2a42ab', ORANGE = '#dba549', ORANGE_TEXT = '#b9812a', GREY = '#4b5563';
+  var FONT = "Arial, Helvetica, sans-serif";
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function telHref(p) {
+    var d = p.replace(/\D/g, '');
+    if (d.length === 10) d = '1' + d;
+    return 'tel:+' + d;
+  }
+  function phoneLink(p) {
+    return '<a href="' + telHref(p) + '" style="color:' + GREY + ';text-decoration:none;">' + esc(p) + '</a>';
+  }
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  // Two ways to show the logo. "own": the person uploads the logo file in
+  // their mail program, which then stores the picture itself, so the copied
+  // signature leaves the logo out and the preview only shows where it goes.
+  // "drawn": the logo is built from a coloured cell and text, no picture.
+  var LOGO_W = 200, LOGO_H = 53;
+
+  function logoBlock() {
+    return '<table cellpadding="0" cellspacing="0" border="0"><tr>' +
+      '<td width="54" height="54" align="center" valign="middle" bgcolor="' + BRAND + '" ' +
+        'style="width:54px;height:54px;background-color:' + BRAND + ';border-radius:12px;' +
+        'font-family:\'Courier New\', Courier, monospace;font-size:19px;font-weight:bold;color:#ffffff;">&lt;/&gt;</td>' +
+      '<td valign="middle" style="padding-left:12px;font-family:' + FONT + ';">' +
+        '<div style="font-size:20px;line-height:21px;font-weight:bold;color:' + NAVY + ';">Simplified</div>' +
+        '<div style="font-size:15px;line-height:18px;color:#6b6f7a;">Developers</div>' +
+        '<div style="font-size:9px;line-height:14px;font-weight:bold;letter-spacing:1.8px;color:' + ORANGE_TEXT + ';">SOFTWARE SIMPLIFIED</div>' +
+      '</td>' +
+    '</tr></table>';
+  }
+
+  // forCopy leaves the logo out in "own" mode; the preview shows the file
+  // from this folder so the whole signature can be judged before pasting.
+  function build(forCopy) {
+    var own = document.getElementById('logo').value === 'own';
+    var name = val('name'), title = val('title');
+    var phones = [val('phone1'), val('phone2')].filter(Boolean);
+    var line = 'font-size:13px;line-height:19px;color:' + GREY + ';';
+    var rows = [];
+
+    if (!own) {
+      rows.push('<tr><td style="padding-bottom:9px;">' + logoBlock() + '</td></tr>');
+    } else if (!forCopy) {
+      rows.push('<tr><td style="padding-bottom:9px;"><img src="logo.png" width="' + LOGO_W + '" height="' + LOGO_H + '" alt="Simplified Developers" style="display:block;border:0;" /></td></tr>');
+    }
+    // Name and title sit under the logo, so the copied part can be pasted
+    // straight after a logo picture uploaded in the mail program.
+    var who = '';
+    if (name) who += '<span style="font-size:15px;line-height:21px;font-weight:bold;color:#111827;">' + esc(name) + '</span><br />';
+    if (title) who += esc(title) + '<br />';
+    if (who) who += '<span style="font-size:1px;line-height:7px;display:block;">&nbsp;</span>';
+    rows.push('<tr><td style="border-top:2px solid ' + ORANGE + ';padding-top:8px;font-family:' + FONT + ';' + line + '">' +
+      who +
+      '6215 Georgia Ave. Suite E<br />West Palm Beach, FL 33405' +
+      (phones.length ? '<br />' + phones.map(phoneLink).join(' &nbsp;<span style="color:' + ORANGE + ';">|</span>&nbsp; ') : '') +
+      '<br /><a href="https://www.simplifieddevelopers.com" style="color:' + BRAND + ';font-weight:bold;text-decoration:none;">www.simplifieddevelopers.com</a>' +
+      '</td></tr>');
+
+    return '<table cellpadding="0" cellspacing="0" border="0" style="font-family:' + FONT + ';border-collapse:collapse;">' +
+      rows.join('') + '</table>';
+  }
+
+  function plainText() {
+    var lines = [val('name'), val('title'), 'Simplified Developers', '6215 Georgia Ave. Suite E', 'West Palm Beach, FL 33405',
+      [val('phone1'), val('phone2')].filter(Boolean).join(' | '), 'www.simplifieddevelopers.com'];
+    return lines.filter(Boolean).join('\n');
+  }
+
+  var preview = document.getElementById('preview');
+  var status = document.getElementById('status');
+  var note = document.getElementById('logo-note');
+  var ownSteps = document.getElementById('own-steps');
+  function render() {
+    var own = document.getElementById('logo').value === 'own';
+    preview.innerHTML = build(false);
+    note.textContent = own ? 'The logo is shown here so you can see the result. It is not part of what gets copied: you add it in Gmail (steps below).' : '';
+    ownSteps.style.display = own ? '' : 'none';
+    status.textContent = '';
+  }
+  ['name', 'title', 'phone1', 'phone2', 'logo'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render);
+  });
+  render();
+
+  function copyBySelection() {
+    preview.innerHTML = build(true);
+    var range = document.createRange();
+    range.selectNodeContents(preview);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    preview.innerHTML = build(false);
+    return ok;
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var html = build(true);
+    var done = function () { status.style.color = '#166534'; status.textContent = 'Copied. Paste it into your signature box.'; };
+    var failed = function () { status.style.color = '#b91c1c'; status.textContent = 'Could not copy. Select the preview with the mouse and copy it by hand.'; };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([plainText()], { type: 'text/plain' })
+      })]).then(done, function () { copyBySelection() ? done() : failed(); });
+    } else {
+      copyBySelection() ? done() : failed();
+    }
+  });
+</script>
+</body>
+</html>
