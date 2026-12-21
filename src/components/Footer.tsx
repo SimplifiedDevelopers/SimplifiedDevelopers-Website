@@ -48,6 +48,8 @@ export function Footer() {
           <a className="nav-link" href="#services">Services</a>
           <a className="nav-link" href="#about">About</a>
           <a className="nav-link" href="#contact">Contact</a>
+          {/* Static page at public/privacy.html; Cloudflare serves it at /privacy. */}
+          <a className="nav-link" href="/privacy">Privacy Policy</a>
         </div>
 
         <div className="footer-reach" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '14px', overflowWrap: 'anywhere' }}>
