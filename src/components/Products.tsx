@@ -173,7 +173,7 @@ export function Products() {
 
         <div id="desktop-apps" style={{ marginTop: '3.5rem', scrollMarginTop: '110px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Desktop apps for installers</h3>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Desktop Apps</h3>
             <span className="pill pill-gold">Windows</span>
           </div>
           <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.6, maxWidth: '640px', marginBottom: '1.5rem' }}>
