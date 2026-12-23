@@ -78,6 +78,8 @@ type DesktopApp = {
   /** Shown as a pill on the card: "Free", or the price. */
   price: string;
   free: boolean;
+  /** Text of the email link, when it isn't "Request by email". */
+  linkText?: string;
 };
 
 const DESKTOP_APPS: DesktopApp[] = [
@@ -116,14 +118,15 @@ const DESKTOP_APPS: DesktopApp[] = [
     name: 'Simplified Video Extractor',
     icon: videoExtractorIcon,
     description:
-      "Pulls recorded footage from Hikvision, Dahua, Uniview, and TVT recorders without opening each vendor's own software. Pick the device, the time, and the channel, and get a standard MP4.",
+      "Pulls recorded footage from Hikvision, Dahua, Uniview, TVT, Hanwha, and Raysharp recorders without opening each vendor's own software. Pick the device, the time, and the channels, and get standard MP4 files.",
     bullets: [
       'One saved device list for every customer site',
-      'Standard MP4 files in your export folder',
-      'Takes footage jobs from Simplified Service Manager',
+      'Reads Hikvision, Uniview, and TVT hard drives directly',
+      'History of every extraction, with a retry for cameras that failed',
     ],
-    price: 'Free',
-    free: true,
+    price: 'Coming soon',
+    free: false,
+    linkText: 'Ask us about it',
   },
 ];
 
@@ -170,12 +173,13 @@ export function Products() {
 
         <div id="desktop-apps" style={{ marginTop: '3.5rem', scrollMarginTop: '110px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Free desktop apps for installers</h3>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)' }}>Desktop apps for installers</h3>
             <span className="pill pill-gold">Windows</span>
           </div>
           <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.6, maxWidth: '640px', marginBottom: '1.5rem' }}>
-            The tools our own technicians use on site and in the office, free to use. The one exception is Simplified
-            Screen Recorder, at $120 per year per PC. Email us and we'll send you the one you need.
+            The tools our own technicians use on site and in the office, most of them free to use. Simplified
+            Screen Recorder is $120 per year per PC, and Simplified Video Extractor is coming soon. Email us and we'll
+            send you the one you need.
           </p>
           <div className="tools-grid" style={{ display: 'grid', gap: '1.25rem' }}>
             {DESKTOP_APPS.map((t) => (
@@ -195,7 +199,7 @@ export function Products() {
                     style={{ fontSize: '14px', fontWeight: 600, color: 'var(--brand)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                   >
                     <MailIcon />
-                    Request by email
+                    {t.linkText ?? 'Request by email'}
                   </a>
                 </div>
               </article>
